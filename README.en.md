@@ -15,6 +15,7 @@ Stackable cards that capture creatures and release them anywhere, with the full 
 
 - **Capturing:** right-click or left-click a creature with an empty card. The card takes one slot from the stack and keeps the creature's NBT, custom name, variant, baby state, and any riders as a single group.
 - **Releasing:** right-click with a filled card. Right-clicking a block that has its own interaction keeps that interaction. The card only clears after every member of the group has entered the world.
+- **Jar transfer:** right-click an empty Bottled Mobs jar with a filled card to move the creature (or the whole group) into the jar. The jar becomes a bottled-mob jar and the card returns as a blank.
 - **Stacking:** blank cards stack to 64. A filled card is a single item.
 - **Attacking:** a card in the main hand never deals a normal attack; filled cards block the hit without releasing. Cards in the off hand do nothing.
 

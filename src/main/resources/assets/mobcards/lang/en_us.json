@@ -14,12 +14,14 @@
   "tooltip.mobcards.usage.1": "Right-click or left-click a creature with an empty card to capture it",
   "tooltip.mobcards.usage.2": "Right-click with a filled card to release the creature",
   "tooltip.mobcards.usage.3": "Cards never deal a normal attack while held",
+  "tooltip.mobcards.usage.4": "Right-click an empty jar with a filled card to move the creature into it",
 
   "message.mobcards.cannot_capture_riding": "Cannot capture a creature that is riding or carrying passengers",
   "message.mobcards.uncapturable": "This creature cannot be captured",
   "message.mobcards.capture_failed": "This creature could not be saved completely; capture canceled",
   "message.mobcards.no_space": "No space to release this creature",
   "message.mobcards.release_failed": "Release failed; the creature is still on the card",
+  "message.mobcards.jar_transfer_failed": "Could not fill this jar; the creature is still on the card",
   "message.mobcards.aim_at_mob": "Aim at a creature to capture it",
 
   "advancement.mobcards.first_capture.title": "Card Collector",

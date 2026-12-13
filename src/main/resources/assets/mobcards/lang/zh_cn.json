@@ -14,12 +14,14 @@
   "tooltip.mobcards.usage.1": "手持空卡右键或左键生物进行捕捉",
   "tooltip.mobcards.usage.2": "手持装卡右键释放卡内生物",
   "tooltip.mobcards.usage.3": "手持卡牌时不会造成普通攻击",
+  "tooltip.mobcards.usage.4": "手持装卡右键空罐，把生物转移进罐中",
 
   "message.mobcards.cannot_capture_riding": "不能捕捉正在骑乘或载有乘客的生物",
   "message.mobcards.uncapturable": "该生物无法被捕捉",
   "message.mobcards.capture_failed": "该生物无法被完整保存，捕捉已取消",
   "message.mobcards.no_space": "没有足够空间释放该生物",
   "message.mobcards.release_failed": "释放失败，生物仍保存在卡中",
+  "message.mobcards.jar_transfer_failed": "无法把生物放入罐中，生物仍保存在卡内",
   "message.mobcards.aim_at_mob": "请对准生物进行捕捉",
 
   "advancement.mobcards.first_capture.title": "卡牌收藏家",

@@ -1,11 +1,14 @@
 package com.civinar.mobcards;
 
 import com.civinar.bottledmobs.BottledMobs;
+import com.civinar.bottledmobs.BottledMobBlockEntity;
 import com.civinar.bottledmobs.MobInfo;
 import com.civinar.bottledmobs.MobNbt;
 import com.civinar.bottledmobs.StoredMob;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -26,6 +29,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.entity.PartEntity;
 
@@ -157,11 +162,7 @@ public class MobCardItem extends Item {
                 preferred.x, preferred.y + 0.5, preferred.z,
                 8, 0.25, 0.5, 0.25, 0.01);
 
-        stack.shrink(1);
-        ItemStack empty = new ItemStack(this);
-        if (!player.getInventory().add(empty)) {
-            player.drop(empty, false);
-        }
+        replaceWithEmptyCard(player, stack);
         if (player instanceof ServerPlayer serverPlayer) {
             MobCardAdvancements.onRelease(serverPlayer);
         }
@@ -179,7 +180,71 @@ public class MobCardItem extends Item {
         if (mob.isEmpty()) {
             return InteractionResult.PASS;
         }
-        return this.releaseFromHand(player, context.getHand(), context.getLevel(), context.getClickLocation());
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        if (level.getBlockState(pos).is(BottledMobs.EMPTY_JAR.get())) {
+            return this.transferToJar(player, context.getHand(), level, pos);
+        }
+        return this.releaseFromHand(player, context.getHand(), level, context.getClickLocation());
+    }
+
+    /**
+     * Moves the stored creature from the hand into an empty jar. The empty jar
+     * block becomes a bottled-mob block, and the filled card returns as a blank.
+     */
+    private InteractionResult transferToJar(Player player, InteractionHand hand, Level level, BlockPos pos) {
+        ItemStack stack = player.getItemInHand(hand);
+        StoredMob mob = stack.getOrDefault(BottledMobs.STORED_MOB.get(), StoredMob.EMPTY);
+        if (mob.isEmpty()) {
+            return InteractionResult.PASS;
+        }
+        // The server owns the jar data; the client only consumes the interaction.
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+        if (player.isSpectator() || !(level instanceof ServerLevel serverLevel)) {
+            return InteractionResult.SUCCESS;
+        }
+        if (!fillJar(serverLevel, pos, mob, player.getDirection())) {
+            message(player, "message.mobcards.jar_transfer_failed");
+            return InteractionResult.SUCCESS;
+        }
+
+        serverLevel.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.2F);
+        serverLevel.sendParticles(ParticleTypes.POOF,
+                pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5,
+                8, 0.25, 0.5, 0.25, 0.01);
+        replaceWithEmptyCard(player, stack);
+        return InteractionResult.SUCCESS;
+    }
+
+    /**
+     * Replaces the empty jar at {@code pos} with a bottled-mob jar holding
+     * {@code mob}. Returns false and restores the empty jar when the block entity
+     * cannot be created, so the caller can keep the card untouched.
+     */
+    static boolean fillJar(ServerLevel level, BlockPos pos, StoredMob mob, Direction facing) {
+        if (mob.isEmpty() || !level.getBlockState(pos).is(BottledMobs.EMPTY_JAR.get())) {
+            return false;
+        }
+        BlockState emptyState = level.getBlockState(pos);
+        level.setBlock(pos, BottledMobs.BOTTLED_MOB.get().defaultBlockState(), Block.UPDATE_ALL);
+        if (!(level.getBlockEntity(pos) instanceof BottledMobBlockEntity jar)) {
+            level.setBlock(pos, emptyState, Block.UPDATE_ALL);
+            return false;
+        }
+        jar.insertMob(mob);
+        jar.resetDisplay(facing);
+        return true;
+    }
+
+    private static void replaceWithEmptyCard(Player player, ItemStack stack) {
+        stack.shrink(1);
+        ItemStack empty = new ItemStack(MobCards.MOB_CARD.get());
+        if (!player.getInventory().add(empty)) {
+            player.drop(empty, false);
+        }
     }
 
     @Override
@@ -250,7 +315,7 @@ public class MobCardItem extends Item {
         }
 
         if (Screen.hasShiftDown()) {
-            for (int line = 1; line <= 3; line++) {
+            for (int line = 1; line <= 4; line++) {
                 tooltip.add(Component.translatable("tooltip.mobcards.usage." + line)
                         .withStyle(ChatFormatting.GRAY));
             }

@@ -8,7 +8,7 @@
 
 - Minecraft 1.21.1
 - NeoForge 21.1.268 及以上（21.1 系列）
-- Bottled Mobs 1.4.7 及以上
+- [Bottled Mobs](https://github.com/Civinar-Riley/bottledmobs) 1.4.7 及以上
 - Java 21
 
 ## 玩法

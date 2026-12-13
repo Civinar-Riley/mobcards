@@ -8,7 +8,7 @@ Stackable cards that capture creatures and release them anywhere, with the full 
 
 - Minecraft 1.21.1
 - NeoForge 21.1.268 or later in the 21.1 line
-- Bottled Mobs 1.4.7 or later
+- [Bottled Mobs](https://github.com/Civinar-Riley/bottledmobs) 1.4.7 or later
 - Java 21
 
 ## How it works

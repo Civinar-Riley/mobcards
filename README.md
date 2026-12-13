@@ -1,47 +1,49 @@
-# Mob Cards
+# Mob Cards 生物卡牌
 
-Stackable cards that capture creatures and release them anywhere, with the full stored state. Cards reuse the creature data format and restoration logic of [Bottled Mobs](https://github.com/Civinar-Riley/bottledmobs), which is a required dependency.
+[English](README.en.md) | 中文
 
-## Requirements
+用可堆叠的卡牌捕捉生物，并在任意位置释放，完整保留生物状态。卡牌复用 [Bottled Mobs](https://github.com/Civinar-Riley/bottledmobs) 的生物数据格式与恢复逻辑，因此 Bottled Mobs 是必需依赖。
+
+## 环境要求
 
 - Minecraft 1.21.1
-- NeoForge 21.1.268 or later in the 21.1 line
-- Bottled Mobs 1.4.7 or later
+- NeoForge 21.1.268 及以上（21.1 系列）
+- Bottled Mobs 1.4.7 及以上
 - Java 21
 
-## How it works
+## 玩法
 
-- **Capturing:** right-click or left-click a creature with an empty card. The card takes one slot from the stack and keeps the creature's NBT, custom name, variant, baby state, and any riders as a single group.
-- **Releasing:** right-click with a filled card. Right-clicking a block that has its own interaction keeps that interaction. The card only clears after every member of the group has entered the world.
-- **Stacking:** blank cards stack to 64. A filled card is a single item.
-- **Attacking:** a card in the main hand never deals a normal attack; filled cards block the hit without releasing.
+- **捕捉：** 主手拿空卡右键或左键生物。卡牌从整叠中拆出一张，保存生物完整 NBT、自定义名称、变种、幼年状态；连同骑乘的生物会作为一整组收进同一张卡。
+- **释放：** 主手拿装卡右键。对方块使用时，方块自身的交互优先；只有整组成员都成功进入世界后卡牌才会清空，失败时数据保留。
+- **堆叠：** 空白卡最多 64 张；装了生物的卡为单张。
+- **攻击：** 主手拿卡时不造成普通攻击；装卡只拦截攻击，不会误释放。副手卡牌不生效。
 
-## Getting cards
+## 获取方式
 
-- Craft four cards from paper and a copper ingot.
-- Every player receives two blank cards the first time they join in survival or adventure mode.
-- Dungeon and abandoned mineshaft chests have an 8% chance to add one or two cards.
-- Cartographer apprentices sell two cards for four emeralds.
+- 纸加铜锭合成 4 张空白卡。
+- 每位玩家首次以生存或冒险模式进入时获得 2 张空白卡。
+- 地牢与废弃矿井的箱子有 8% 概率额外出现 1–2 张。
+- 制图师学徒用 4 个绿宝石出售 2 张空白卡。
 
-## Configuration
+## 配置
 
-`config/mobcards-server.toml`:
+`config/mobcards-server.toml`：
 
-| Key | Default | Meaning |
+| 配置项 | 默认值 | 含义 |
 | --- | --- | --- |
-| `capture.allowGroupCapture` | `true` | Capture a creature together with everything riding it |
-| `starter.starterCards` | `2` | Blank cards given on first join, `0` disables |
+| `capture.allowGroupCapture` | `true` | 是否允许连同骑乘的生物整组捕捉 |
+| `starter.starterCards` | `2` | 首次进服赠送的空白卡数量，`0` 为关闭 |
 
-## Building
+## 构建
 
-The Bottled Mobs jar is not published to a public Maven, so the released jar lives in `libs/` and is compiled against but never bundled.
+Bottled Mobs 没有发布到公共 Maven，发行版 JAR 放在 `libs/` 中仅用于编译，不会打包进成品。
 
 ```
 ./gradlew build
 ```
 
-Run the development client with `./gradlew runClient`.
+开发客户端使用 `./gradlew runClient`，开发服务端使用 `./gradlew runServer`，游戏测试使用 `./gradlew runGameTest`。
 
-## License
+## 许可证
 
-MIT. Creature capture data and restoration logic are provided by Bottled Mobs, also MIT.
+MIT。生物捕捉数据与恢复逻辑由同样采用 MIT 的 Bottled Mobs 提供。

@@ -1,0 +1,25 @@
+{
+  "parent": "mobcards:first_capture",
+  "display": {
+    "icon": {
+      "id": "mobcards:mob_card"
+    },
+    "title": {
+      "translate": "advancement.mobcards.group_capture.title"
+    },
+    "description": {
+      "translate": "advancement.mobcards.group_capture.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "group_capture": {
+      "trigger": "mobcards:card_action",
+      "conditions": {
+        "action": "group_capture"
+      }
+    }
+  }
+}

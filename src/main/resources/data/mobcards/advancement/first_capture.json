@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "mobcards:mob_card"
+    },
+    "title": {
+      "translate": "advancement.mobcards.first_capture.title"
+    },
+    "description": {
+      "translate": "advancement.mobcards.first_capture.description"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "capture": {
+      "trigger": "mobcards:card_action",
+      "conditions": {
+        "action": "capture"
+      }
+    }
+  }
+}

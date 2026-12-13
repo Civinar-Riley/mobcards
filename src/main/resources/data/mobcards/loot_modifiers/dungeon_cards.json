@@ -1,0 +1,12 @@
+{
+  "type": "mobcards:add_cards",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/simple_dungeon"
+    }
+  ],
+  "chance": 0.08,
+  "min": 1,
+  "max": 2
+}

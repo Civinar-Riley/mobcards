@@ -1,0 +1,34 @@
+{
+  "itemGroup.mobcards": "生物卡牌",
+
+  "item.mobcards.mob_card": "空白生物卡",
+  "item.mobcards.mob_card.filled": "生物卡 · %s",
+
+  "tooltip.mobcards.empty": "空的：右键或左键生物进行捕捉",
+  "tooltip.mobcards.contains": "已捕捉：%s",
+  "tooltip.mobcards.group": "骑乘组合：%s",
+  "tooltip.mobcards.species": "种类：%s",
+  "tooltip.mobcards.variant": "变种：%s",
+  "tooltip.mobcards.baby": "幼年",
+  "tooltip.mobcards.usage_hint": "按住 Shift 查看操作",
+  "tooltip.mobcards.usage.1": "手持空卡右键或左键生物进行捕捉",
+  "tooltip.mobcards.usage.2": "手持装卡右键释放卡内生物",
+  "tooltip.mobcards.usage.3": "手持卡牌时不会造成普通攻击",
+
+  "message.mobcards.cannot_capture_riding": "不能捕捉正在骑乘或载有乘客的生物",
+  "message.mobcards.uncapturable": "该生物无法被捕捉",
+  "message.mobcards.capture_failed": "该生物无法被完整保存，捕捉已取消",
+  "message.mobcards.no_space": "没有足够空间释放该生物",
+  "message.mobcards.release_failed": "释放失败，生物仍保存在卡中",
+  "message.mobcards.aim_at_mob": "请对准生物进行捕捉",
+
+  "advancement.mobcards.first_capture.title": "卡牌收藏家",
+  "advancement.mobcards.first_capture.description": "首次用生物卡捕捉生物",
+  "advancement.mobcards.first_release.title": "重获自由",
+  "advancement.mobcards.first_release.description": "从生物卡中释放一只生物",
+  "advancement.mobcards.group_capture.title": "全员上卡",
+  "advancement.mobcards.group_capture.description": "把整个骑乘组合收进一张卡",
+
+  "mobcards.configuration.allowGroupCapture": "允许捕捉骑乘组合",
+  "mobcards.configuration.starterCards": "开局赠卡数量"
+}

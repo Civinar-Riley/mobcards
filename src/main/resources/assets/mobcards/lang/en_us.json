@@ -1,0 +1,34 @@
+{
+  "itemGroup.mobcards": "Mob Cards",
+
+  "item.mobcards.mob_card": "Blank Mob Card",
+  "item.mobcards.mob_card.filled": "Mob Card · %s",
+
+  "tooltip.mobcards.empty": "Empty: right-click or left-click a creature to capture it",
+  "tooltip.mobcards.contains": "Captured: %s",
+  "tooltip.mobcards.group": "Riding group: %s",
+  "tooltip.mobcards.species": "Species: %s",
+  "tooltip.mobcards.variant": "Variant: %s",
+  "tooltip.mobcards.baby": "Baby",
+  "tooltip.mobcards.usage_hint": "Hold Shift for controls",
+  "tooltip.mobcards.usage.1": "Right-click or left-click a creature with an empty card to capture it",
+  "tooltip.mobcards.usage.2": "Right-click with a filled card to release the creature",
+  "tooltip.mobcards.usage.3": "Cards never deal a normal attack while held",
+
+  "message.mobcards.cannot_capture_riding": "Cannot capture a creature that is riding or carrying passengers",
+  "message.mobcards.uncapturable": "This creature cannot be captured",
+  "message.mobcards.capture_failed": "This creature could not be saved completely; capture canceled",
+  "message.mobcards.no_space": "No space to release this creature",
+  "message.mobcards.release_failed": "Release failed; the creature is still on the card",
+  "message.mobcards.aim_at_mob": "Aim at a creature to capture it",
+
+  "advancement.mobcards.first_capture.title": "Card Collector",
+  "advancement.mobcards.first_capture.description": "Capture your first creature on a mob card",
+  "advancement.mobcards.first_release.title": "Free at Last",
+  "advancement.mobcards.first_release.description": "Release a creature from a mob card",
+  "advancement.mobcards.group_capture.title": "All Aboard",
+  "advancement.mobcards.group_capture.description": "Capture a whole riding group on one card",
+
+  "mobcards.configuration.allowGroupCapture": "Capture riding groups",
+  "mobcards.configuration.starterCards": "Starter cards"
+}

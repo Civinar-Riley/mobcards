@@ -105,7 +105,7 @@ public class MobCardItem extends Item {
             player.drop(card, false);
         }
 
-        level.playSound(null, target.blockPosition(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 1.0F, 1.0F);
+        level.playSound(null, target.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.9F, 1.3F);
         if (level instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(ParticleTypes.POOF,
                     target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(),
@@ -152,7 +152,7 @@ public class MobCardItem extends Item {
         }
 
         serverLevel.playSound(null, preferred.x, preferred.y, preferred.z,
-                SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 1.0F, 1.0F);
+                SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.PLAYERS, 0.9F, 1.1F);
         serverLevel.sendParticles(ParticleTypes.POOF,
                 preferred.x, preferred.y + 0.5, preferred.z,
                 8, 0.25, 0.5, 0.25, 0.01);

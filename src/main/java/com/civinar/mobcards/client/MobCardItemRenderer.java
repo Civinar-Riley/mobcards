@@ -67,6 +67,11 @@ public class MobCardItemRenderer extends BlockEntityWithoutLevelRenderer {
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext displayContext, PoseStack pose,
                              MultiBufferSource buffer, int light, int overlay) {
+        // ItemRenderer shifts the pose by -0.5 before handing it to a custom
+        // renderer, so geometry is expected in the 0..1 item volume. The card is
+        // modelled around its centre, so move it into that volume first.
+        pose.translate(0.5F, 0.5F, 0.5F);
+
         StoredMob mob = stack.getOrDefault(BottledMobs.STORED_MOB.get(), StoredMob.EMPTY);
         boolean filled = !mob.isEmpty();
         this.renderCard(pose, buffer, light, overlay, filled ? FILLED_CARD : EMPTY_CARD);
